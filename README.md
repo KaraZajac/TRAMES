@@ -401,6 +401,10 @@ signed with the identical key and Android will accept it as an update, so the si
 proves nothing about who built it. Verify the SHA-256 published on the release, or build
 from source.
 
+## Community
+
+Questions and ideas are welcome in this project's thread in [The Abyss](https://discord.gg/TGh8Ww2acj), my Discord server for cybersecurity, geopolitics, elections and privacy.
+
 ## Licensing and provenance
 
 The parts carry different licences; [`LICENSE`](LICENSE) maps them:
