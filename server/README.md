@@ -137,4 +137,4 @@ include arc ranges (`338-23`, wrapping past 0°) and semicolon-separated multi-h
 
 ## License
 
-Original work, MIT. Camera and map data are ODbL © OpenStreetMap contributors.
+Original work, BSD 3-Clause. Camera and map data are ODbL © OpenStreetMap contributors.

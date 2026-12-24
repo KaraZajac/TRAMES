@@ -15,7 +15,7 @@ Copyright © 2010–2026 OsmAnd BV (Amstelveen, Netherlands — KvK 62066714, BT
 | TRAMES-original artwork (`ic_trames_*`) | see below |
 | Map data | **ODbL** (OpenStreetMap contributors) |
 | ALPR camera data | **ODbL** (OpenStreetMap contributors, via Overpass) |
-| TRAMES's server and study code, outside `client/` | **MIT** (`server/LICENSE`, `research/LICENSE`) |
+| TRAMES's server and study code, outside `client/` | **BSD-3-Clause** (`server/LICENSE`, `research/LICENSE`) |
 
 The TRAMES app is distributed under **GPLv3**, and its full source is published. As
 required, modifications to OsmAnd's code are made available under the same terms. The

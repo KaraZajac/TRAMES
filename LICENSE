@@ -10,9 +10,9 @@ client/     The TRAMES Android app, a fork of OsmAnd.
             client/TRAMES-NOTICE.md for how TRAMES handles both.
 
 server/     The offline map pipeline, the camera service and the study's routing
-            server. MIT licence: server/LICENSE.
+            server. BSD 3-Clause licence: server/LICENSE.
 
-research/   The measurement study. MIT licence: research/LICENSE.
+research/   The measurement study. BSD 3-Clause licence: research/LICENSE.
 
 Data        Camera and map data © OpenStreetMap contributors, available under the
             Open Database Licence (ODbL): https://www.openstreetmap.org/copyright

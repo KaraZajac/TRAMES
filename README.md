@@ -412,7 +412,7 @@ The parts carry different licences; [`LICENSE`](LICENSE) maps them:
 - **`client/`**, the app, derives from OsmAnd and is **GPLv3**, under OsmAnd's notice in
   [`client/LICENSE`](client/LICENSE). Its artwork is CC-BY-NC-ND 4.0 (below).
 - **`server/`** and **`research/`**, the map pipeline, the study's routing server and the
-  study, are TRAMES's own code under the **MIT** licence.
+  study, are TRAMES's own code under the **BSD 3-Clause** licence.
 - **Camera and map data** are © OpenStreetMap contributors under the **ODbL**.
 
 Upstream history is not carried here: the project does not track OsmAnd continuously, and
