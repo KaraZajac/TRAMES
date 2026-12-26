@@ -31,6 +31,7 @@ import net.osmand.plus.R;
 import net.osmand.plus.routing.IRouteInformationListener;
 import net.osmand.plus.routing.RoutingHelper;
 import net.osmand.data.ValueHolder;
+import net.osmand.plus.settings.backend.OsmandSettings;
 import net.osmand.plus.utils.NativeUtilities;
 import net.osmand.plus.views.OsmandMapTileView;
 import net.osmand.plus.views.layers.base.OsmandMapLayer;
@@ -145,6 +146,9 @@ public class TramesCameraLayer extends OsmandMapLayer implements IRouteInformati
 		if (mapRenderer == null) {
 			return;
 		}
+		// On every redraw, because zoom and profile both change the answer; the renderer
+		// ignores the call when it is already in that mode.
+		mapRenderer.setFlatEarth(isFlatEarth(app.getSettings(), tileBox.getZoom()));
 		if (!enabled || tileBox.getZoom() < TramesCameraSource.MIN_ZOOM) {
 			clearSymbols();
 			builtForCameras = -1;
@@ -162,6 +166,27 @@ public class TramesCameraLayer extends OsmandMapLayer implements IRouteInformati
 			buildMarkers(mapRenderer, cameras);
 			builtForCameras = identity;
 		}
+	}
+
+	/**
+	 * Whether the map has to be flat at this zoom, whatever OsmAnd's Globe View asks for: from
+	 * {@link TramesCameraSource#MIN_ZOOM} in, which is wherever wedges are drawn. Further out,
+	 * Globe View decides.
+	 *
+	 * <p>On the globe, from zoom 9 in, OsmAnd's renderer places a filled shape with the tile
+	 * position of the last line it drew (a route, a building's outline). Before any line, no
+	 * wedge shows; after one, every wedge lands on that line's first point. Either way the
+	 * streets the cameras really watch look clear (GitHub issue #1). This far in, the globe and
+	 * the flat map look the same, so drawing it flat costs nothing.
+	 *
+	 * <p>Asking on every redraw also makes each profile's own Globe View setting count. OsmAnd
+	 * set the mode only at start and when the setting was toggled, so navigation kept whatever
+	 * the browsing profile had. OsmandDevelopmentPlugin's two calls ask here as well, because
+	 * they can run while wedges are on the map. Since September 2026 OsmAnd also sets the mode
+	 * in SRTMPlugin (their issue 25821); once merged here, that call needs the same.
+	 */
+	public static boolean isFlatEarth(@NonNull OsmandSettings settings, int zoom) {
+		return zoom >= TramesCameraSource.MIN_ZOOM || !settings.SPHERICAL_MAP.get();
 	}
 
 	private void buildMarkers(@NonNull MapRendererView mapRenderer,

@@ -58,6 +58,7 @@ import net.osmand.plus.settings.backend.preferences.OsmandPreference;
 import net.osmand.plus.settings.enums.ScreenLayoutMode;
 import net.osmand.plus.settings.fragments.SettingsScreenType;
 import net.osmand.plus.simulation.DashSimulateFragment;
+import net.osmand.plus.trames.TramesCameraLayer;
 import net.osmand.plus.utils.AndroidUtils;
 import net.osmand.plus.utils.PicassoUtils;
 import net.osmand.plus.views.OsmandMapTileView;
@@ -161,7 +162,7 @@ public class OsmandDevelopmentPlugin extends OsmandPlugin {
 			OsmandMapTileView mapView = app.getOsmandMap().getMapView();
 			MapRendererView mapRenderer = mapView.getMapRenderer();
 			if (mapRenderer != null) {
-				mapRenderer.setFlatEarth(!settings.SPHERICAL_MAP.get());
+				mapRenderer.setFlatEarth(TramesCameraLayer.isFlatEarth(settings, mapView.getZoom()));
 			}
 		};
 		settings.SPHERICAL_MAP.addListener(sphericalListener);
@@ -518,7 +519,8 @@ public class OsmandDevelopmentPlugin extends OsmandPlugin {
 	public void updateMapPresentationEnvironment(@NonNull MapRendererContext rendererContext) {
 		MapRendererView rendererView = rendererContext.getMapRendererView();
 		if (rendererView != null) {
-			rendererView.setFlatEarth(!settings.SPHERICAL_MAP.get());
+			int zoom = app.getOsmandMap().getMapView().getZoom();
+			rendererView.setFlatEarth(TramesCameraLayer.isFlatEarth(settings, zoom));
 		}
 	}
 }
