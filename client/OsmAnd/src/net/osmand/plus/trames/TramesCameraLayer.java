@@ -161,10 +161,14 @@ public class TramesCameraLayer extends OsmandMapLayer implements IRouteInformati
 		});
 		List<TramesCameraSource.Camera> cameras = source.getCameras();
 		int identity = cameras.hashCode();
-		if (identity != builtForCameras) {
+		// An unchanged list does not mean the cameras are on the map: closing the app and
+		// reopening it gives the map a new, empty renderer, while this layer lives on.
+		if (identity != builtForCameras || mapRendererChanged || mapActivityInvalidated) {
 			clearSymbols();
 			buildMarkers(mapRenderer, cameras);
 			builtForCameras = identity;
+			mapRendererChanged = false;
+			mapActivityInvalidated = false;
 		}
 	}
 
